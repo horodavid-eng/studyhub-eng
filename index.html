@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>StudyHub — Apprendre, partager et réussir ensemble</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- En-tête Desktop / Mobile -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <button type="button" data-nav="accueil" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <!-- Logo SVG StudyHub -->
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1E3A8A"/>
+          <path d="M11 13.5C11 12.1193 12.1193 11 13.5 11H19V28H13.5C12.1193 28 11 26.8807 11 25.5V13.5Z" fill="#60A5FA"/>
+          <path d="M29 13.5C29 12.1193 27.8807 11 26.5 11H21V28H26.5C27.8807 28 29 26.8807 29 25.5V13.5Z" fill="#34D399"/>
+          <circle cx="20" cy="19.5" r="3" fill="#FFFFFF"/>
+        </svg>
+        <div>
+          <span class="block text-lg font-extrabold tracking-tight text-slate-900 leading-none">StudyHub</span>
+          <span class="hidden sm:block text-[11px] text-slate-500 font-medium mt-0.5">Apprendre, partager et réussir ensemble</span>
+        </div>
+      </button>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Navigation principale">
+        <button type="button" data-nav="accueil" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Accueil</button>
+        <button type="button" data-nav="bibliotheque" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Bibliothèque</button>
+        <button type="button" data-nav="forum" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Forum</button>
+        <button type="button" data-nav="groupes" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Groupes</button>
+        <button type="button" data-nav="espace-perso" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Mon espace</button>
+        <button type="button" data-nav="resultats" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Résultats</button>
+      </nav>
+
+      <!-- Actions compte -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="header-auth-btn" data-nav="connexion" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-blue-800 text-white hover:bg-blue-900 transition">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          <span id="header-auth-label">Connexion</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+    <!-- Injecté dynamiquement par JS -->
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 px-4 text-sm text-slate-600">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-900">StudyHub</span>
+        <span>•</span>
+        <span>Plateforme éducative collaborative multi-établissements</span>
+      </div>
+      <div class="text-xs text-slate-500 text-center sm:text-right">
+        <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-medium mr-1">Phase 1 — Prototype Netlify (données fictives)</span>
+        <span>Authentification serveur et base de données prévues en Phase 2 • Aucune donnée officielle collectée</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barre de navigation mobile (Android-first) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 safe-bottom" aria-label="Navigation mobile">
+    <div class="grid grid-cols-5 h-16">
+      <button type="button" data-nav="accueil" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-600">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>Accueil</span>
+      </button>
+      <button type="button" data-nav="bibliotheque" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-600">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span>Cours</span>
+      </button>
+      <button type="button" data-nav="forum" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-600">
+        <i data-lucide="message-square" class="w-5 h-5"></i>
+        <span>Forum</span>
+      </button>
+      <button type="button" data-nav="groupes" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-600">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span>Groupes</span>
+      </button>
+      <button type="button" data-nav="espace-perso" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-600">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span>Espace</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal générique -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-xl border border-slate-200 max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="modal-title" class="text-base font-bold text-slate-900">Détails</h3>
+        <button type="button" id="modal-close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Fermer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto text-sm text-slate-700 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg max-w-xs"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- ÉTAT DE DÉMONSTRATION (Phase 1 statique) ---
+      const STORAGE_KEY = 'studyhub_demo_state_v1';
+
+      const defaultState = {
+        currentView: 'accueil',
+        user: null,
+        favorites: [1],
+        joinedGroups: [1],
+        helpfulAnswers: [101],
+        filters: {
+          search: '',
+          level: 'Tous',
+          subject: 'Toutes',
+          type: 'Tous'
+        },
+        forumFilter: 'Toutes',
+        forumSort: 'recent',
+        docs: [
+          {
+            id: 1,
+            title: 'Introduction aux réseaux TCP/IP & Modèle OSI',
+            description: 'Fiche synthétique claire des 7 couches OSI, encapsulation, adressage IPv4 et sous-réseaux pour débutants.',
+            type: 'Fiche de révision',
+            subject: 'Réseaux',
+            level: 'Université (L1)',
+            track: 'RSI',
+            school: 'Institut Supérieur Tech',
+            author: 'Awa K. (Démo)',
+            date: '2026-12-08',
+            downloads: 42
+          },
+          {
+            id: 2,
+            title: 'Algèbre linéaire : Matrices et systèmes linéaires',
+            description: 'Cours complet avec méthode du pivot de Gauss et 10 exercices corrigés pas à pas.',
+            type: 'Cours PDF',
+            subject: 'Mathématiques',
+            level: 'Lycée (Terminale)',
+            track: 'Série C / D',
+            school: 'Lycée Classique',
+            author: 'Moussa T. (Démo)',
+            date: '2026-12-07',
+            downloads: 68
+          },
+          {
+            id: 3,
+            title: 'Hygiène numérique : Mots de passe et phishing',
+            description: 'Bonnes pratiques de cybersécurité : entropie, gestionnaires de mots de passe et détection d’hameçonnage.',
+            type: 'Document pédagogique',
+            subject: 'Cybersécurité',
+            level: 'Université (L1)',
+            track: 'RSI',
+            school: 'Institut Supérieur Tech',
+            author: 'David B. (Démo)',
+            date: '2026-12-06',
+            downloads: 54
+          },
+          {
+            id: 4,
+            title: 'Méthodologie du commentaire composé en français',
+            description: 'Plan détaillé, connecteurs logiques et exemple rédigé pour préparer les épreuves du BEPC et du Bac.',
+            type: 'Résumé',
+            subject: 'Français',
+            level: 'Collège (3e)',
+            track: 'Général',
+            school: 'Collège Moderne',
+            author: 'Fatou S. (Démo)',
+            date: '2026-12-05',
+            downloads: 31
+          }
+        ],
+        questions: [
+          {
+            id: 10,
+            title: 'Comment calculer rapidement un masque de sous-réseau en /26 ?',
+            description: 'Je confonds toujours le nombre d’hôtes disponibles et la valeur du dernier octet. Quelqu’un a une méthode simple ?',
+            subject: 'Réseaux',
+            level: 'Université (L1)',
+            author: 'Koffi A. (Démo)',
+            date: '2026-12-09',
+            answers: [
+              {
+                id: 101,
+                author: 'Mariam D. (Démo)',
+                date: '2026-12-09',
+                text: 'Astuce rapide : 32 - 26 = 6 bits hôtes. Donc 2^6 - 2 = 62 adresses utilisables, et le pas de bloc est 64 (256 - 64 = 192 -> 255.255.255.192).'
+              }
+            ]
+          },
+          {
+            id: 11,
+            title: 'Différence entre HTTP et HTTPS dans un projet web étudiant ?',
+            description: 'Pourquoi faut-il absolument activer HTTPS même sur un petit site de révision ?',
+            subject: 'Cybersécurité',
+            level: 'Université (L1)',
+            author: 'Jean-Luc M. (Démo)',
+            date: '2026-12-08',
+            answers: [
+              {
+                id: 102,
+                author: 'Awa K. (Démo)',
+                date: '2026-12-08',
+                text: 'HTTPS chiffre les échanges via TLS. Sans lui, les mots de passe envoyés sur un Wi-Fi public peuvent être interceptés en clair.'
+              }
+            ]
+          }
+        ],
+        groups: [
+          {
+            id: 1,
+            name: 'Entraide RSI — 1ère Année',
+            category: 'Filière',
+            subject: 'Réseaux & Sécurité',
+            members: 24,
+            description: 'Partage de fiches Linux, TCP/IP, algorithmique et préparation aux TP.',
+            posts: [
+              { author: 'David B. (Démo)', date: '2026-12-09', text: 'Bienvenue dans le groupe ! Pensez à vérifier vos sources avant de publier un corrigé.' }
+            ]
+          },
+          {
+            id: 2,
+            name: 'Prépa Bac Scientifique',
+            category: 'Préparation aux examens',
+            subject: 'Mathématiques & Physique',
+            members: 41,
+            description: 'Annales corrigées, entraide sur les exercices et planning de révision.',
+            posts: [
+              { author: 'Moussa T. (Démo)', date: '2026-12-08', text: 'Nouvelle fiche sur les nombres complexes ajoutée dans la bibliothèque.' }
+            ]
+          },
+          {
+            id: 3,
+            name: 'Club Anglais Technique',
+            category: 'Matière',
+            subject: 'Anglais',
+            members: 18,
+            description: 'Vocabulaire informatique, rédaction technique et compréhension orale.',
+            posts: []
+          }
+        ],
+        grades: [
+          { id: 1, subject: 'Réseaux TCP/IP', period: 'Semestre 1', score: 15.5, max: 20, date: '2026-12-04' },
+          { id: 2, subject: 'Mathématiques discrètes', period: 'Semestre 1', score: 14.0, max: 20, date: '2026-12-02' },
+          { id: 3, subject: 'Introduction Cybersécurité', period: 'Semestre 1', score: 17.0, max: 20, date: '2026-11-28' }
+        ]
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return Object.assign(structuredClone(defaultState), parsed);
+        } catch (e) {
+          return structuredClone(defaultState);
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Stockage indisponible dans certains contextes restreints
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      function openModal(title, html) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = html;
+        document.getElementById('modal-backdrop').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.add('hidden');
+      }
+
+      function navigate(view) {
+        state.currentView = view;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateNavHighlight() {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.nav === state.currentView;
+          btn.classList.toggle('bg-blue-50', active);
+          btn.classList.toggle('text-blue-800', active);
+          btn.classList.toggle('font-semibold', active);
+        });
+        document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+          const active = btn.dataset.nav === state.currentView;
+          btn.classList.toggle('text-blue-800', active);
+          btn.classList.toggle('font-bold', active);
+        });
+        const authLabel = document.getElementById('header-auth-label');
+        authLabel.textContent = state.user ? state.user.name.split(' ')[0] : 'Connexion';
+      }
+
+      // --- VUES ---
+
+      function renderAccueil() {
+        return `
+          <section class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white rounded-2xl p-6 sm:p-10 shadow-sm">
+            <div class="max-w-3xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-semibold mb-4">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                Collège • Lycée • Université • Instituts
+              </span>
+              <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                Apprendre, partager et réussir ensemble sur StudyHub.
+              </h1>
+              <p class="mt-3 text-blue-100 text-sm sm:text-base leading-relaxed">
+                Un espace numérique commun, conçu pour fonctionner aussi bien sur téléphone Android que sur ordinateur, afin de centraliser vos cours, poser vos questions et réviser en groupe.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button type="button" data-nav="bibliotheque" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm transition">
+                  <i data-lucide="book-open" class="w-4 h-4"></i>
+                  Explorer les cours
+                </button>
+                <button type="button" data-nav="connexion" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-blue-900 hover:bg-blue-50 font-semibold text-sm transition">
+                  <i data-lucide="user-plus" class="w-4 h-4"></i>
+                  ${state.user ? 'Mon profil démo' : 'Créer un compte (Démo)'}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-xl border border-slate-200">
+              <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-800 flex items-center justify-center mb-3">
+                <i data-lucide="library" class="w-5 h-5"></i>
+              </div>
+              <h2 class="font-bold text-slate-900">Bibliothèque classée</h2>
+              <p class="mt-1 text-sm text-slate-600">Cours PDF, fiches, exercices et corrigés triés par niveau, matière, filière et établissement.</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200">
+              <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
+                <i data-lucide="message-circle-question" class="w-5 h-5"></i>
+              </div>
+              <h2 class="font-bold text-slate-900">Forum d'entraide</h2>
+              <p class="mt-1 text-sm text-slate-600">Posez vos questions, répondez aux autres apprenants et identifiez les explications les plus utiles.</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200">
+              <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center mb-3">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <h2 class="font-bold text-slate-900">Groupes d'étude</h2>
+              <p class="mt-1 text-sm text-slate-600">Rejoignez des espaces par matière, filière ou préparation aux examens avec modération claire.</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200">
+              <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <h2 class="font-bold text-slate-900">Sécurité & Confidentialité</h2>
+              <p class="mt-1 text-sm text-slate-600">Protection des données des mineurs, résultats scolaires privés par défaut et contrôle serveur prévu en Phase 2.</p>
+            </div>
+          </section>
+
+          <section class="mt-8 bg-white rounded-2xl border border-slate-200 p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Améliorations à venir</h2>
+                <p class="text-sm text-slate-600">Évolution progressive prévue par l'équipe.</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 w-fit">Phase 1 active</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 font-medium text-emerald-900">1. Identité visuelle & navigation (Actuel)</div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">2. Inscription, connexion & profils serveur</div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">3. Bibliothèque pédagogique & fichiers</div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">4. Forum d'entraide complet</div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">5. Groupes & communauté</div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">6. Espace résultats privé</div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">7. Administration & modération</div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">8. Sécurisation, tests & optimisation</div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderBibliotheque() {
+        const levels = ['Tous', ...new Set(state.docs.map(d => d.level))];
+        const subjects = ['Toutes', ...new Set(state.docs.map(d => d.subject))];
+        const types = ['Tous', ...new Set(state.docs.map(d => d.type))];
+
+        const q = state.filters.search.trim().toLowerCase();
+        const filtered = state.docs.filter(d => {
+          const matchQ = !q || d.title.toLowerCase().includes(q) || d.description.toLowerCase().includes(q) || d.subject.toLowerCase().includes(q);
+          const matchL = state.filters.level === 'Tous' || d.level === state.filters.level;
+          const matchS = state.filters.subject === 'Toutes' || d.subject === state.filters.subject;
+          const matchT = state.filters.type === 'Tous' || d.type === state.filters.type;
+          return matchQ && matchL && matchS && matchT;
+        });
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">Bibliothèque pédagogique</h1>
+              <p class="text-sm text-slate-600">Consultez, filtrez et enregistrez vos ressources (données de démonstration).</p>
+            </div>
+            <button type="button" id="btn-add-doc" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Ajouter un document (Démo)
+            </button>
+          </div>
+
+          <!-- Filtres -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+            <input type="search" id="filter-search" value="${escapeHtml(state.filters.search)}" placeholder="Rechercher un cours, une matière..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <select id="filter-level" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+              ${levels.map(l => `<option value="${escapeHtml(l)}" ${state.filters.level === l ? 'selected' : ''}>Niveau : ${escapeHtml(l)}</option>`).join('')}
+            </select>
+            <select id="filter-subject" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+              ${subjects.map(s => `<option value="${escapeHtml(s)}" ${state.filters.subject === s ? 'selected' : ''}>Matière : ${escapeHtml(s)}</option>`).join('')}
+            </select>
+            <select id="filter-type" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+              ${types.map(t => `<option value="${escapeHtml(t)}" ${state.filters.type === t ? 'selected' : ''}>Type : ${escapeHtml(t)}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Liste des documents -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.length === 0 ? `
+              <div class="col-span-full bg-white p-8 rounded-xl border border-slate-200 text-center text-slate-500">
+                Aucun document ne correspond à vos critères.
+              </div>
+            ` : filtered.map(doc => {
+              const isFav = state.favorites.includes(doc.id);
+              return `
+                <article class="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-800">${escapeHtml(doc.type)}</span>
+                      <button type="button" data-fav-doc="${doc.id}" class="p-1.5 rounded-lg hover:bg-slate-100 ${isFav ? 'text-amber-500' : 'text-slate-400'}" aria-label="Enregistrer en favori">
+                        <i data-lucide="bookmark" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
+                      </button>
+                    </div>
+                    <h3 class="mt-2 font-bold text-slate-900 text-base">${escapeHtml(doc.title)}</h3>
+                    <p class="mt-1 text-sm text-slate-600 line-clamp-2">${escapeHtml(doc.description)}</p>
+                    <div class="mt-3 flex flex-wrap gap-1.5 text-xs text-slate-600">
+                      <span class="px-2 py-0.5 rounded bg-slate-100">${escapeHtml(doc.subject)}</span>
+                      <span class="px-2 py-0.5 rounded bg-slate-100">${escapeHtml(doc.level)}</span>
+                      <span class="px-2 py-0.5 rounded bg-slate-100">${escapeHtml(doc.school)}</span>
+                    </div>
+                  </div>
+                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                    <span>Par ${escapeHtml(doc.author)} • ${escapeHtml(doc.date)}</span>
+                    <div class="flex items-center gap-2">
+                      <button type="button" data-view-doc="${doc.id}" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold">Consulter</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderForum() {
+        const subjects = ['Toutes', ...new Set(state.questions.map(q => q.subject))];
+        let list = state.questions.filter(q => state.forumFilter === 'Toutes' || q.subject === state.forumFilter);
+        if (state.forumSort === 'popular') {
+          list = [...list].sort((a, b) => b.answers.length - a.answers.length);
+        } else {
+          list = [...list].sort((a, b) => b.id - a.id);
+        }
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">Forum d'entraide</h1>
+              <p class="text-sm text-slate-600">Posez vos questions et aidez vos camarades sans esprit de compétition.</p>
+            </div>
+            <button type="button" id="btn-ask-question" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Poser une question
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 mb-5">
+            <select id="forum-subject-filter" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+              ${subjects.map(s => `<option value="${escapeHtml(s)}" ${state.forumFilter === s ? 'selected' : ''}>Matière : ${escapeHtml(s)}</option>`).join('')}
+            </select>
+            <div class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-semibold">
+              <button type="button" data-forum-sort="recent" class="px-3 py-1.5 rounded-md ${state.forumSort === 'recent' ? 'bg-blue-800 text-white' : 'text-slate-600'}">Récentes</button>
+              <button type="button" data-forum-sort="popular" class="px-3 py-1.5 rounded-md ${state.forumSort === 'popular' ? 'bg-blue-800 text-white' : 'text-slate-600'}">Plus discutées</button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${list.map(q => `
+              <article class="bg-white p-5 rounded-xl border border-slate-200">
+                <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold">${escapeHtml(q.subject)}</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">${escapeHtml(q.level)}</span>
+                  <span class="text-slate-400">• ${escapeHtml(q.author)} • ${escapeHtml(q.date)}</span>
+                </div>
+                <h3 class="font-bold text-slate-900 text-base">${escapeHtml(q.title)}</h3>
+                <p class="mt-1 text-sm text-slate-600">${escapeHtml(q.description)}</p>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
+                  ${q.answers.length === 0 ? `<p class="text-xs text-slate-400">Aucune réponse pour le moment.</p>` : q.answers.map(a => {
+                    const isHelpful = state.helpfulAnswers.includes(a.id);
+                    return `
+                      <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm">
+                        <div class="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1">
+                          <span class="font-semibold text-slate-800">${escapeHtml(a.author)}</span>
+                          <button type="button" data-helpful="${a.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border ${isHelpful ? 'bg-emerald-50 border-emerald-300 text-emerald-800 font-semibold' : 'bg-white border-slate-200 text-slate-600'}">
+                            <i data-lucide="thumbs-up" class="w-3 h-3"></i>
+                            Utile ${isHelpful ? '✓' : ''}
+                          </button>
+                        </div>
+                        <p class="text-slate-700">${escapeHtml(a.text)}</p>
+                      </div>
+                    `;
+                  }).join('')}
+                  <div class="flex gap-2 pt-1">
+                    <input type="text" data-reply-input="${q.id}" placeholder="Écrire une réponse d'entraide..." class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
+                    <button type="button" data-reply-btn="${q.id}" class="px-3.5 py-1.5 rounded-lg bg-blue-800 text-white text-xs font-semibold hover:bg-blue-900">Répondre</button>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderGroupes() {
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">Communauté & Groupes</h1>
+              <p class="text-sm text-slate-600">Espaces collectifs par matière, filière et préparation aux examens.</p>
+            </div>
+            <button type="button" id="btn-create-group" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Créer un groupe (Démo)
+            </button>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 text-xs sm:text-sm text-blue-900">
+            <span class="font-bold">Règles de modération :</span> Entraide bienveillante, respect des apprenants mineurs, aucun partage de sujets d'examen frauduleux ni de données personnelles.
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.groups.map(g => {
+              const joined = state.joinedGroups.includes(g.id);
+              return `
+                <article class="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between gap-4">
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-800">${escapeHtml(g.category)}</span>
+                    <h3 class="mt-2 font-bold text-slate-900">${escapeHtml(g.name)}</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(g.subject)} • ${g.members + (joined ? 1 : 0)} membres</p>
+                    <p class="mt-2 text-sm text-slate-600">${escapeHtml(g.description)}</p>
+                  </div>
+                  <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" data-toggle-group="${g.id}" class="flex-1 py-2 rounded-lg text-xs font-semibold ${joined ? 'bg-slate-100 text-slate-800 hover:bg-slate-200' : 'bg-blue-800 text-white hover:bg-blue-900'}">
+                      ${joined ? 'Membre ✓ (Quitter)' : 'Rejoindre le groupe'}
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderEspacePerso() {
+        const favDocs = state.docs.filter(d => state.favorites.includes(d.id));
+        const myGroups = state.groups.filter(g => state.joinedGroups.includes(g.id));
+
+        return `
+          <div class="mb-6">
+            <h1 class="text-2xl font-extrabold text-slate-900">Espace personnel</h1>
+            <p class="text-sm text-slate-600">Vos favoris, vos groupes et votre profil de démonstration.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-800 font-bold flex items-center justify-center text-lg">
+                  ${state.user ? escapeHtml(state.user.name.charAt(0).toUpperCase()) : '?'}
+                </div>
+                <div>
+                  <h2 class="font-bold text-slate-900">${state.user ? escapeHtml(state.user.name) : 'Visiteur (Mode démo)'}</h2>
+                  <p class="text-xs text-slate-500">${state.user ? `${escapeHtml(state.user.level)} • ${escapeHtml(state.user.track)}` : 'Non connecté'}</p>
+                </div>
+              </div>
+              <div class="text-xs text-slate-600 space-y-1 pt-2 border-t border-slate-100">
+                <p><span class="font-semibold">Pays :</span> ${state.user ? escapeHtml(state.user.country) : 'Non renseigné'}</p>
+                <p><span class="font-semibold">Établissement :</span> ${state.user ? escapeHtml(state.user.school) : 'Non renseigné'}</p>
+                <p><span class="font-semibold">Rôle :</span> ${state.user ? escapeHtml(state.user.role) : 'Apprenant (aperçu)'}</p>
+              </div>
+              <button type="button" data-nav="connexion" class="w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                ${state.user ? 'Modifier mon profil démo' : 'Configurer mon profil démo'}
+              </button>
+            </div>
+
+            <div class="lg:col-span-2 space-y-5">
+              <div class="bg-white p-5 rounded-xl border border-slate-200">
+                <h2 class="font-bold text-slate-900 mb-3">Documents favoris (${favDocs.length})</h2>
+                ${favDocs.length === 0 ? `<p class="text-sm text-slate-500">Aucun favori enregistré. Cliquez sur l'icône signet dans la bibliothèque.</p>` : `
+                  <ul class="divide-y divide-slate-100 text-sm">
+                    ${favDocs.map(d => `
+                      <li class="py-2.5 flex items-center justify-between gap-2">
+                        <div>
+                          <span class="font-semibold text-slate-800">${escapeHtml(d.title)}</span>
+                          <span class="block text-xs text-slate-500">${escapeHtml(d.subject)} • ${escapeHtml(d.level)}</span>
+                        </div>
+                        <button type="button" data-view-doc="${d.id}" class="text-xs font-semibold text-blue-800 hover:underline">Ouvrir</button>
+                      </li>
+                    `).join('')}
+                  </ul>
+                `}
+              </div>
+
+              <div class="bg-white p-5 rounded-xl border border-slate-200">
+                <h2 class="font-bold text-slate-900 mb-3">Mes groupes (${myGroups.length})</h2>
+                ${myGroups.length === 0 ? `<p class="text-sm text-slate-500">Vous n'avez rejoint aucun groupe.</p>` : `
+                  <div class="flex flex-wrap gap-2">
+                    ${myGroups.map(g => `<span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 text-xs font-semibold">${escapeHtml(g.name)}</span>`).join('')}
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderResultats() {
+        const avg = state.grades.length
+          ? (state.grades.reduce((acc, g) => acc + (g.score / g.max) * 20, 0) / state.grades.length).toFixed(2)
+          : '—';
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">Espace résultats (Privé)</h1>
+              <p class="text-sm text-slate-600">Suivi personnel manuel. Non connecté aux systèmes officiels des établissements.</p>
+            </div>
+            <div class="bg-white px-4 py-2 rounded-xl border border-slate-200 text-sm">
+              Moyenne estimée : <span class="font-extrabold text-blue-800">${avg} / 20</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <form id="grade-form" class="bg-white p-5 rounded-xl border border-slate-200 space-y-3 h-fit">
+              <h2 class="font-bold text-slate-900">Ajouter une note</h2>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Matière</label>
+                <input type="text" name="subject" required placeholder="Ex: Algorithmique" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Note</label>
+                  <input type="number" step="0.25" min="0" max="20" name="score" required placeholder="15.5" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Sur</label>
+                  <input type="number" min="1" max="100" name="max" value="20" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Période</label>
+                <select name="period" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option>Semestre 1</option>
+                  <option>Semestre 2</option>
+                  <option>Trimestre 1</option>
+                  <option>Trimestre 2</option>
+                  <option>Trimestre 3</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm">Enregistrer localement</button>
+            </form>
+
+            <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-slate-50 border-b border-slate-200 text-xs text-slate-600 uppercase">
+                    <tr>
+                      <th class="px-4 py-3">Matière</th>
+                      <th class="px-4 py-3">Période</th>
+                      <th class="px-4 py-3 text-right">Note</th>
+                      <th class="px-4 py-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${state.grades.map(g => `
+                      <tr>
+                        <td class="px-4 py-3 font-medium text-slate-900">${escapeHtml(g.subject)}</td>
+                        <td class="px-4 py-3 text-slate-600">${escapeHtml(g.period)}</td>
+                        <td class="px-4 py-3 text-right font-bold text-blue-800">${g.score} / ${g.max}</td>
+                        <td class="px-4 py-3 text-right">
+                          <button type="button" data-del-grade="${g.id}" class="text-xs text-rose-600 hover:underline">Supprimer</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderConnexion() {
+        const u = state.user || {
+          name: '',
+          country: "Côte d'Ivoire",
+          school: '',
+          level: 'Université (L1)',
+          track: 'RSI',
+          role: 'Apprenant'
+        };
+        return `
+          <div class="max-w-lg mx-auto bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
+            <h1 class="text-xl font-extrabold text-slate-900">${state.user ? 'Mon profil (Session locale démo)' : 'Inscription / Connexion (Démo Phase 1)'}</h1>
+            <p class="mt-1 text-xs sm:text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
+              Note sécurité : En Phase 1 statique sur Netlify, aucun mot de passe n'est stocké ni envoyé à un serveur. La vraie authentification (hachage Argon2/PBKDF2, sessions sécurisées et contrôle des rôles) sera implémentée côté serveur en Phase 2.
+            </p>
+            <form id="auth-form" class="mt-5 space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nom ou pseudo</label>
+                <input type="text" name="name" required value="${escapeHtml(u.name)}" placeholder="Ex: David B." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Pays</label>
+                  <input type="text" name="country" required value="${escapeHtml(u.country)}" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Établissement</label>
+                  <input type="text" name="school" required value="${escapeHtml(u.school)}" placeholder="Ex: Institut Tech" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Niveau</label>
+                  <select name="level" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                    ${['Collège', 'Lycée', 'Université (L1)', 'Université (L2/L3)', 'Institut / École'].map(lvl => `<option ${u.level === lvl ? 'selected' : ''}>${lvl}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Filière / Série</label>
+                  <input type="text" name="track" required value="${escapeHtml(u.track)}" placeholder="Ex: RSI, Série C..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <div class="pt-2 flex gap-2">
+                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm">Enregistrer la session démo</button>
+                ${state.user ? `<button type="button" id="btn-logout" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm">Déconnexion</button>` : ''}
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      // --- RENDU PRINCIPAL ---
+      function render() {
+        const main = document.getElementById('app-main');
+        const views = {
+          'accueil': renderAccueil,
+          'bibliotheque': renderBibliotheque,
+          'forum': renderForum,
+          'groupes': renderGroupes,
+          'espace-perso': renderEspacePerso,
+          'resultats': renderResultats,
+          'connexion': renderConnexion
+        };
+        const fn = views[state.currentView] || renderAccueil;
+        main.innerHTML = fn();
+        updateNavHighlight();
+        bindViewEvents();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function bindViewEvents() {
+        document.querySelectorAll('[data-nav]').forEach(el => {
+          el.addEventListener('click', () => navigate(el.dataset.nav));
+        });
+
+        // Bibliothèque
+        const searchEl = document.getElementById('filter-search');
+        if (searchEl) {
+          searchEl.addEventListener('input', e => { state.filters.search = e.target.value; render(); });
+        }
+        const lvlEl = document.getElementById('filter-level');
+        if (lvlEl) lvlEl.addEventListener('change', e => { state.filters.level = e.target.value; render(); });
+        const subEl = document.getElementById('filter-subject');
+        if (subEl) subEl.addEventListener('change', e => { state.filters.subject = e.target.value; render(); });
+        const typEl = document.getElementById('filter-type');
+        if (typEl) typEl.addEventListener('change', e => { state.filters.type = e.target.value; render(); });
+
+        document.querySelectorAll('[data-fav-doc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.favDoc);
+            if (state.favorites.includes(id)) {
+              state.favorites = state.favorites.filter(x => x !== id);
+              showToast('Retiré des favoris');
+            } else {
+              state.favorites.push(id);
+              showToast('Enregistré dans vos favoris');
+            }
+            saveState();
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-view-doc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const doc = state.docs.find(d => d.id === Number(btn.dataset.viewDoc));
+            if (!doc) return;
+            openModal(doc.title, `
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-semibold">${escapeHtml(doc.type)}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100">${escapeHtml(doc.subject)}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100">${escapeHtml(doc.level)}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100">${escapeHtml(doc.track)}</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">${escapeHtml(doc.description)}</p>
+              <div class="text-xs text-slate-500">
+                Publié par <strong>${escapeHtml(doc.author)}</strong> (${escapeHtml(doc.school)}) le ${escapeHtml(doc.date)} • ${doc.downloads} téléchargements démo.
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                Le téléchargement réel de fichiers PDF vérifiés sera activé lors de la Phase 3 (stockage sécurisé côté serveur).
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" id="modal-report-doc" class="px-3 py-2 rounded-lg border border-rose-200 text-rose-700 text-xs font-semibold hover:bg-rose-50">Signaler (Démo)</button>
+              </div>
+            `);
+            const repBtn = document.getElementById('modal-report-doc');
+            if (repBtn) {
+              repBtn.addEventListener('click', () => {
+                closeModal();
+                showToast('Signalement enregistré pour modération (Démo).');
+              });
+            }
+          });
+        });
+
+        const addDocBtn = document.getElementById('btn-add-doc');
+        if (addDocBtn) {
+          addDocBtn.addEventListener('click', () => {
+            openModal('Ajouter un document (Démo)', `
+              <form id="new-doc-form" class="space-y-3">
+                <input type="text" name="title" required placeholder="Titre du document" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <textarea name="description" required rows="3" placeholder="Description courte..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="text" name="subject" required placeholder="Matière (ex: Réseaux)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                  <select name="type" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                    <option>Fiche de révision</option>
+                    <option>Cours PDF</option>
+                    <option>Exercices</option>
+                    <option>Corrigé</option>
+                  </select>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-800 text-white font-semibold text-sm">Publier en local (Démo)</button>
+              </form>
+            `);
+            document.getElementById('new-doc-form').addEventListener('submit', e => {
+              e.preventDefault();
+              const fd = new FormData(e.target);
+              state.docs.unshift({
+                id: Date.now(),
+                title: fd.get('title'),
+                description: fd.get('description'),
+                subject: fd.get('subject'),
+                type: fd.get('type'),
+                level: state.user ? state.user.level : 'Université (L1)',
+                track: state.user ? state.user.track : 'RSI',
+                school: state.user ? state.user.school : 'Établissement démo',
+                author: state.user ? state.user.name : 'Visiteur (Démo)',
+                date: new Date().toISOString().slice(0, 10),
+                downloads: 0
+              });
+              saveState();
+              closeModal();
+              showToast('Document ajouté à la session démo.');
+              render();
+            });
+          });
+        }
+
+        // Forum
+        const forumSub = document.getElementById('forum-subject-filter');
+        if (forumSub) forumSub.addEventListener('change', e => { state.forumFilter = e.target.value; render(); });
+        document.querySelectorAll('[data-forum-sort]').forEach(btn => {
+          btn.addEventListener('click', () => { state.forumSort = btn.dataset.forumSort; render(); });
+        });
+        document.querySelectorAll('[data-helpful]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.helpful);
+            if (state.helpfulAnswers.includes(id)) {
+              state.helpfulAnswers = state.helpfulAnswers.filter(x => x !== id);
+            } else {
+              state.helpfulAnswers.push(id);
+            }
+            saveState();
+            render();
+          });
+        });
+        document.querySelectorAll('[data-reply-btn]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qid = Number(btn.dataset.replyBtn);
+            const input = document.querySelector(`[data-reply-input="${qid}"]`);
+            const text = input ? input.value.trim() : '';
+            if (!text) return showToast('Écrivez une réponse avant de publier.');
+            const q = state.questions.find(item => item.id === qid);
+            if (q) {
+              q.answers.push({
+                id: Date.now(),
+                author: state.user ? state.user.name : 'Apprenant (Démo)',
+                date: new Date().toISOString().slice(0, 10),
+                text
+              });
+              saveState();
+              showToast('Réponse ajoutée.');
+              render();
+            }
+          });
+        });
+
+        const askBtn = document.getElementById('btn-ask-question');
+        if (askBtn) {
+          askBtn.addEventListener('click', () => {
+            openModal('Poser une question (Démo)', `
+              <form id="new-q-form" class="space-y-3">
+                <input type="text" name="title" required placeholder="Votre question en une phrase" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <textarea name="description" required rows="3" placeholder="Expliquez ce que vous avez déjà essayé..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+                <input type="text" name="subject" required placeholder="Matière (ex: Mathématiques, Réseaux)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm">Publier la question</button>
+              </form>
+            `);
+            document.getElementById('new-q-form').addEventListener('submit', e => {
+              e.preventDefault();
+              const fd = new FormData(e.target);
+              state.questions.unshift({
+                id: Date.now(),
+                title: fd.get('title'),
+                description: fd.get('description'),
+                subject: fd.get('subject'),
+                level: state.user ? state.user.level : 'Université (L1)',
+                author: state.user ? state.user.name : 'Apprenant (Démo)',
+                date: new Date().toISOString().slice(0, 10),
+                answers: []
+              });
+              saveState();
+              closeModal();
+              showToast('Question publiée en local.');
+              render();
+            });
+          });
+        }
+
+        // Groupes
+        document.querySelectorAll('[data-toggle-group]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.toggleGroup);
+            if (state.joinedGroups.includes(id)) {
+              state.joinedGroups = state.joinedGroups.filter(x => x !== id);
+              showToast('Vous avez quitté le groupe.');
+            } else {
+              state.joinedGroups.push(id);
+              showToast('Groupe rejoint !');
+            }
+            saveState();
+            render();
+          });
+        });
+
+        const createGroupBtn = document.getElementById('btn-create-group');
+        if (createGroupBtn) {
+          createGroupBtn.addEventListener('click', () => {
+            openModal('Créer un groupe (Démo)', `
+              <form id="new-group-form" class="space-y-3">
+                <input type="text" name="name" required placeholder="Nom du groupe" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <select name="category" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option>Matière</option>
+                  <option>Filière</option>
+                  <option>Préparation aux examens</option>
+                </select>
+                <input type="text" name="subject" required placeholder="Matière ou filière concernée" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                <textarea name="description" required rows="2" placeholder="Objectif du groupe..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-800 text-white font-semibold text-sm">Créer le groupe</button>
+              </form>
+            `);
+            document.getElementById('new-group-form').addEventListener('submit', e => {
+              e.preventDefault();
+              const fd = new FormData(e.target);
+              const newId = Date.now();
+              state.groups.unshift({
+                id: newId,
+                name: fd.get('name'),
+                category: fd.get('category'),
+                subject: fd.get('subject'),
+                members: 0,
+                description: fd.get('description'),
+                posts: []
+              });
+              state.joinedGroups.push(newId);
+              saveState();
+              closeModal();
+              showToast('Groupe créé en mode démo.');
+              render();
+            });
+          });
+        }
+
+        // Résultats
+        const gradeForm = document.getElementById('grade-form');
+        if (gradeForm) {
+          gradeForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const score = parseFloat(fd.get('score'));
+            const max = parseFloat(fd.get('max'));
+            if (isNaN(score) || isNaN(max) || max <= 0 || score > max) {
+              return showToast('Vérifiez la note saisie.');
+            }
+            state.grades.unshift({
+              id: Date.now(),
+              subject: fd.get('subject'),
+              period: fd.get('period'),
+              score,
+              max,
+              date: new Date().toISOString().slice(0, 10)
+            });
+            saveState();
+            showToast('Note enregistrée localement.');
+            render();
+          });
+        }
+        document.querySelectorAll('[data-del-grade]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.delGrade);
+            state.grades = state.grades.filter(g => g.id !== id);
+            saveState();
+            render();
+          });
+        });
+
+        // Connexion / Profil démo
+        const authForm = document.getElementById('auth-form');
+        if (authForm) {
+          authForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            state.user = {
+              name: fd.get('name'),
+              country: fd.get('country'),
+              school: fd.get('school'),
+              level: fd.get('level'),
+              track: fd.get('track'),
+              role: 'Apprenant (Démo)'
+            };
+            saveState();
+            showToast('Profil démo enregistré.');
+            navigate('espace-perso');
+          });
+        }
+        const logoutBtn = document.getElementById('btn-logout');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            state.user = null;
+            saveState();
+            showToast('Déconnecté.');
+            render();
+          });
+        }
+      }
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-backdrop').addEventListener('click', e => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

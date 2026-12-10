@@ -1,0 +1,9 @@
+{
+  "name": "StudyHub",
+  "short_name": "StudyHub",
+  "description": "Apprendre, partager et réussir ensemble.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a"
+}
